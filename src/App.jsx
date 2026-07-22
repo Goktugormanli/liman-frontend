@@ -1,42 +1,51 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import ShipsPage from './pages/ShipsPage'
-import PortsPage from './pages/PortsPage'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Sidebar from './components/Sidebar';
+import ShipsPage from './pages/ShipsPage';
+import PortsPage from './pages/PortsPage';
+import CrewPage from './pages/CrewPage';
+import VisitsPage from './pages/VisitsPage';
+import CargoesPage from './pages/CargoesPage';
+import AssignmentsPage from './pages/AssignmentsPage';
+import Dashboard from './pages/Dashboard';
+
 
 function App() {
   return (
     <BrowserRouter>
-      <div
-        style={{
-          minHeight: '100vh',
-          background: 'linear-gradient(180deg, #F4F9EE 0%, #EAF3DE 100%)',
-          fontFamily: "'Segoe UI', system-ui, sans-serif",
-          padding: '2rem 1rem',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '960px',
-            margin: '0 auto',
-            background: '#FBFDF8',
-            borderRadius: '28px',
-            padding: '1.75rem 2rem 2.5rem',
-            boxShadow: '0 20px 50px rgba(44, 95, 45, 0.10)',
-          }}
-        >
-          <Navbar />
+      {/* Tüm ekranı kaplayan, modern arkaplan ve flex yapısı */}
+      <div style={{
+        display: 'flex',
+        minHeight: '100vh',
+        background: '#f8fafc', // Daha modern ve elegant bir arka plan tonu
+        fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif",
+        color: '#1e293b'
+      }}>
+
+        {/* Sol Menü */}
+        <Sidebar />
+
+        {/* Sağ İçerik Alanı (Genişletilmiş padding ve akıcı kaydırma) */}
+        <div style={{
+          flex: 1,
+          padding: '2.5rem 3.5rem',
+          overflowY: 'auto',
+          maxWidth: '1400px',
+          margin: '0 auto'
+        }}>
           <Routes>
-            <Route path="/" element={<ShipsPage />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/ships" element={<ShipsPage />} />
             <Route path="/ports" element={<PortsPage />} />
-            {/* Sırada: /crew, /visits, /cargoes, /assignments
-                Her biri için PortsPage + PortForm kalıbını kopyala,
-                emoji ve renkleri o modüle göre uyarlayabilirsin
-                (örn. Mürettebat için 👨‍✈️, Yükler için 📦 zaten Navbar'da tanımlı). */}
+            <Route path="/crew" element={<CrewPage />} />
+            <Route path="/visits" element={<VisitsPage />} />
+            <Route path="/cargoes" element={<CargoesPage />} />
+            <Route path="/assignments" element={<AssignmentsPage />} />
           </Routes>
         </div>
+
       </div>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

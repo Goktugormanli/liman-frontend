@@ -1,101 +1,78 @@
-import { useState } from 'react'
-
-const inputStyle = {
-    padding: '0.7rem 1rem',
-    borderRadius: '12px',
-    border: '2px solid #97BC62',
-    outline: 'none',
-    fontSize: '0.95rem',
-    marginRight: '0.6rem',
-    marginBottom: '0.6rem',
-    transition: 'box-shadow 0.15s ease, border-color 0.15s ease',
-}
+import { useState } from 'react';
 
 function PortForm({ onSubmit }) {
-    const [form, setForm] = useState({ name: '', country: '', city: '' })
-    const [validationError, setValidationError] = useState('')
+    const [formData, setFormData] = useState({
+        name: '',
+        country: '',
+        city: ''
+    });
 
-    const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-
-    const handleFocus = (e) => {
-        e.target.style.boxShadow = '0 0 0 4px rgba(151, 188, 98, 0.35)'
-        e.target.style.borderColor = '#2C5F2D'
-    }
-    const handleBlur = (e) => {
-        e.target.style.boxShadow = 'none'
-        e.target.style.borderColor = '#97BC62'
-    }
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
 
     const handleSubmit = (e) => {
-        e.preventDefault()
-        if (!form.name.trim()) {
-            setValidationError('Liman adı zorunludur. 🚫')
-            return
-        }
-        setValidationError('')
-        onSubmit(form)
-        setForm({ name: '', country: '', city: '' })
-    }
+        e.preventDefault();
+        onSubmit(formData);
+        setFormData({ name: '', country: '', city: '' });
+    };
+
+    const inputStyle = {
+        padding: '0.8rem',
+        borderRadius: '8px',
+        border: '1px solid #ddd',
+        width: '100%',
+        boxSizing: 'border-box',
+        fontFamily: 'inherit',
+        backgroundColor: '#fff'
+    };
 
     return (
-        <form
-            onSubmit={handleSubmit}
-            style={{
-                background: '#FFFFFF',
-                padding: '1.25rem',
-                borderRadius: '20px',
-                boxShadow: '0 6px 20px rgba(44, 95, 45, 0.12)',
-                marginBottom: '1.5rem',
-            }}
-        >
-            <h3 style={{ margin: '0 0 1rem', color: '#2C5F2D' }}>⚓ Yeni Liman Ekle</h3>
-
-            {validationError && (
-                <p style={{ color: '#E64833', fontWeight: 600 }}>{validationError}</p>
-            )}
-
-            <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-                <input
-                    name="name" placeholder="Liman Adı" value={form.name} onChange={handleChange}
-                    onFocus={handleFocus} onBlur={handleBlur} style={inputStyle}
-                />
-                <input
-                    name="country" placeholder="Ülke" value={form.country} onChange={handleChange}
-                    onFocus={handleFocus} onBlur={handleBlur} style={inputStyle}
-                />
-                <input
-                    name="city" placeholder="Şehir" value={form.city} onChange={handleChange}
-                    onFocus={handleFocus} onBlur={handleBlur} style={inputStyle}
-                />
+        <form onSubmit={handleSubmit} style={{
+            background: '#fff',
+            padding: '1.5rem',
+            borderRadius: '16px',
+            marginBottom: '2rem',
+            boxShadow: '0 4px 14px rgba(0,0,0,0.06)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '1rem',
+            alignItems: 'end'
+        }}>
+            <div>
+                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: '#555', fontWeight: '600' }}>Liman Adı</label>
+                <input type="text" name="name" value={formData.name} onChange={handleChange} style={inputStyle} placeholder="Örn: Ambarlı Limanı" required />
             </div>
 
-            <button
-                type="submit"
-                style={{
-                    padding: '0.7rem 1.6rem',
-                    borderRadius: '999px',
-                    border: 'none',
-                    color: '#fff',
-                    fontWeight: 700,
-                    fontSize: '0.95rem',
-                    cursor: 'pointer',
-                    background: 'linear-gradient(120deg, #FF7E67 0%, #E64833 100%)',
-                    boxShadow: '0 6px 16px rgba(230, 72, 51, 0.4)',
-                    transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-                }}
-                onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'scale(1.06)'
-                    e.currentTarget.style.boxShadow = '0 8px 22px rgba(230, 72, 51, 0.55)'
-                }}
-                onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'scale(1)'
-                    e.currentTarget.style.boxShadow = '0 6px 16px rgba(230, 72, 51, 0.4)'
-                }}
+            <div>
+                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: '#555', fontWeight: '600' }}>Ülke</label>
+                <input type="text" name="country" value={formData.country} onChange={handleChange} style={inputStyle} placeholder="Örn: Türkiye" required />
+            </div>
+
+            <div>
+                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: '#555', fontWeight: '600' }}>Şehir</label>
+                <input type="text" name="city" value={formData.city} onChange={handleChange} style={inputStyle} placeholder="Örn: İstanbul" required />
+            </div>
+
+            <button type="submit" style={{
+                background: '#2C5F2D',
+                color: '#fff',
+                border: 'none',
+                padding: '0.8rem',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                fontSize: '1rem',
+                transition: 'background 0.2s'
+            }}
+                onMouseEnter={e => e.currentTarget.style.background = '#1e421f'}
+                onMouseLeave={e => e.currentTarget.style.background = '#2C5F2D'}
             >
-                ➕ Ekle
+                ⚓ Liman Ekle
             </button>
         </form>
-    )
+    );
 }
 
-export default PortForm
+export default PortForm;
